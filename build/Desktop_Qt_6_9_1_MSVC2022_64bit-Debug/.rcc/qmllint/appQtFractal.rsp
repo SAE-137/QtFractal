@@ -1,0 +1,10 @@
+--bare
+-I
+C:/SAE-137/Qt_projects/QtFractal/build/Desktop_Qt_6_9_1_MSVC2022_64bit-Debug
+-I
+C:/Qt/6.9.1/msvc2022_64/qml
+--resource
+C:/SAE-137/Qt_projects/QtFractal/build/Desktop_Qt_6_9_1_MSVC2022_64bit-Debug/.qt/rcc/qmake_QtFractal.qrc
+--resource
+C:/SAE-137/Qt_projects/QtFractal/build/Desktop_Qt_6_9_1_MSVC2022_64bit-Debug/.qt/rcc/appQtFractal_raw_qml_0.qrc
+C:/SAE-137/Qt_projects/QtFractal/Main.qml
