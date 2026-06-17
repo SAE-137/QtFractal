@@ -1,6 +1,0 @@
-<RCC>
-  <qresource prefix="/qt/qml/QtFractal/">
-    <file alias="Main.qml">C:/SAE-137/Qt_projects/QtFractal/Main.qml</file>
-  </qresource>
-</RCC>
-
