@@ -1,46 +1,44 @@
 #include "fractalrender.h"
 
-FractalRender::FractalRender() {}
+QColor FractalRender::colorize(int iter) const{
+    if(iter == m_maxIter) return Qt::black;
+    double value = (double)iter/m_maxIter;
+    return QColor::fromHsvF(value, 1.0, 1.0);
+}
 
-
-
-QImage FractalRender::generateMandelbrot(int width, int height,
-                          double xMin, double xMax,
-                          double yMin, double yMax,
-                          int maxIter)
+QImage FractalRender::requestImage(const QString& id, QSize* size,
+                                   const QSize& requestedSize)
 {
-    QImage image(width, height, QImage::Format_RGB32);
+    int width = 800, height = 600;
+    QImage image(width, height, QImage::Format_ARGB32);
+
+    // правильные пределы с учётом соотношения сторон
+    double xMin = -2.5, xMax = 1.0;
+    double yMin = -1.2, yMax = 1.2;
+
+    // подгоняем высоту под соотношение сторон экрана
+    double aspect = (double)width / height;          // 800/600 = 1.333
+    double mathWidth = xMax - xMin;                  // 3.5
+    double mathHeight = mathWidth / aspect;          // 3.5 / 1.333 = 2.625
+    double centerY = (yMax + yMin) / 2.0;           // 0.0 — центр фрактала
+
+    yMin = centerY - mathHeight / 2.0;              // -1.3125
+    yMax = centerY + mathHeight / 2.0;              // +1.3125
 
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
-            // Пересчёт координат
-            double c_real = xMin + (double(x) / width) * (xMax - xMin);
-            double c_imag = yMin + (double(y) / height) * (yMax - yMin);
+            double c_real = xMin + (double)x / width  * (xMax - xMin);
+            double c_imag = yMin + (double)y / height * (yMax - yMin);
 
-            // Вычисление числа итераций
-            double z_real = 0.0, z_imag = 0.0;
-            int iter = 0;
-            while (iter < maxIter) {
-                double new_real = z_real * z_real - z_imag * z_imag + c_real;
-                double new_imag = 2.0 * z_real * z_imag + c_imag;
-                z_real = new_real;
-                z_imag = new_imag;
-                if (z_real * z_real + z_imag * z_imag > 4.0)
-                    break;
-                ++iter;
-            }
-
-            // Цвет
-            QColor color;
-            if (iter == maxIter) {
-                color = Qt::black;
-            } else {
-                // Радуга по номеру итерации
-                int hue = (iter * 255 / maxIter) % 256;
-                color = QColor::fromHsv(hue, 255, 255);
-            }
-            image.setPixelColor(x, y, color);
+            int iter = FractalWorker::mandelbrot(c_real, c_imag, m_maxIter);
+            image.setPixel(x, y, colorize(iter).rgb());
         }
     }
+
+    *size = image.size();
     return image;
 }
+
+
+
+

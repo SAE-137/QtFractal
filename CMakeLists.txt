@@ -1,17 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
-
 project(QtFractal VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
-find_package(Qt6 REQUIRED COMPONENTS Core)
-find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Quick Gui Core)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(appQtFractal
     main.cpp
+    fractalworker.h fractalworker.cpp
+    fractalrender.h fractalrender.cpp
 )
 
 qt_add_qml_module(appQtFractal
@@ -19,15 +18,9 @@ qt_add_qml_module(appQtFractal
     VERSION 1.0
     QML_FILES
         Main.qml
-        SOURCES fractalworker.h fractalworker.cpp
-        SOURCES fractalrender.h fractalrender.cpp
 )
 
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
 set_target_properties(appQtFractal PROPERTIES
-#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appQtFractal
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
@@ -35,10 +28,8 @@ set_target_properties(appQtFractal PROPERTIES
 )
 
 target_link_libraries(appQtFractal
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Gui Qt6::Core
 )
-target_link_libraries(appQtFractal PRIVATE Qt6::Core)
-target_link_libraries(appQtFractal PRIVATE Qt6::Core)
 
 include(GNUInstallDirs)
 install(TARGETS appQtFractal

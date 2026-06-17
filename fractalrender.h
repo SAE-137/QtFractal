@@ -4,18 +4,24 @@
 #include <QObject>
 #include <QImage>
 #include <QColor>
+#include<QQuickImageProvider>
 
-class FractalRender : public QObject
+#include"fractalworker.h"
+
+class FractalRender : public QQuickImageProvider
 {
     Q_OBJECT
 public:
-    FractalRender();
+    FractalRender() : QQuickImageProvider(QQuickImageProvider::Image) {}
 
-   static QImage generateMandelbrot(int width, int height,
-                              double xMin, double xMax,
-                              double yMin, double yMax,
-                              int maxIter);
+    QColor colorize(int iter) const;
 
+    QImage requestImage(const QString& id, QSize* size,
+                        const QSize& requestedSize) override;
+
+
+private:
+    int m_maxIter = 100;
 };
 
 #endif // FRACTALRENDER_H

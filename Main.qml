@@ -1,8 +1,14 @@
 import QtQuick
 
 Window {
-    width: 640
-    height: 480
+    width: 800
+    height: 600
     visible: true
     title: qsTr("Hello World")
+
+    Image{
+        anchors.fill: parent
+        source: "image://fractal/render"
+         cache: false
+    }
 }
